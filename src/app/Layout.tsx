@@ -1,5 +1,6 @@
 import { NavLink, Outlet } from 'react-router-dom';
 import { useAuth } from '@/features/auth/AuthProvider';
+import { FloatingBoard } from '@/features/board/FloatingBoard';
 
 const links = [
   { to: '/', label: 'Hoy' },
@@ -38,6 +39,7 @@ export function Layout() {
       <main className="main">
         <Outlet />
       </main>
+      <FloatingBoard />
     </div>
   );
 }
