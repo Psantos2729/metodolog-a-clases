@@ -144,6 +144,17 @@ textarea.field { resize: vertical; }
 fieldset.card { margin: 0; }
 .form > .btn { align-self: flex-start; }
 
+/* Repaso */
+.filter { max-width: 320px; }
+.flash { display: flex; flex-direction: column; gap: 14px; align-items: flex-start; }
+.flash .card__head { align-self: stretch; }
+.flash__face { font-size: 20px; min-height: 80px; }
+.flash__grades { display: flex; gap: 8px; flex-wrap: wrap; }
+.dot--inline { display: inline-block; vertical-align: middle; }
+.due { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.due strong { font: 700 28px 'Space Grotesk', sans-serif; }
+.due .btn { margin-left: auto; display: inline-flex; align-items: center; }
+
 /* Teléfono: la barra lateral pasa a pestañas abajo. */
 @media (max-width: 720px) {
   .shell { flex-direction: column; }
@@ -152,7 +163,7 @@ fieldset.card { margin: 0; }
     padding: 6px 8px calc(6px + env(safe-area-inset-bottom)); gap: 4px;
   }
   .side .brand { display: none; }
-  .side__link { flex: 1; text-align: center; padding: 12px 6px; }
+  .side__link { flex: 1; text-align: center; padding: 12px 2px; font-size: 14px; }
   .side__out { margin-top: 0; }
   .main { padding-bottom: 96px; }
   .goal [role='status'] { display: none; }
