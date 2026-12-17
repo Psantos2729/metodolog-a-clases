@@ -120,6 +120,30 @@ textarea.field { resize: vertical; }
 .bar__lost { background: #e9c9c1; }
 .bar__got { background: var(--ok); }
 
+/* Lecciones */
+.prose { line-height: 1.65; overflow-wrap: anywhere; }
+.prose > :first-child { margin-top: 0; }
+.prose > :last-child { margin-bottom: 0; }
+.prose h1, .prose h2, .prose h3 { margin: 1.2em 0 0.4em; }
+.prose code { background: var(--soft); padding: 1px 5px; border-radius: 5px; }
+.prose pre { background: var(--soft); padding: 12px; border-radius: 10px; overflow-x: auto; }
+.prose blockquote { margin: 0; padding-left: 14px; border-left: 3px solid var(--line); color: var(--mut); }
+.katex-display { overflow-x: auto; overflow-y: hidden; padding: 4px 0; }
+.mono { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 14px; }
+.preview { max-height: 460px; overflow-y: auto; }
+.tools { display: flex; gap: 10px; flex-wrap: wrap; }
+.tools .btn { display: inline-flex; align-items: center; text-decoration: none; }
+.btn--ghost { background: var(--card); color: var(--ink); border: 1px solid var(--line); }
+.link-btn { background: none; border: 0; padding: 0; color: var(--mut); text-decoration: underline; cursor: pointer; }
+.quiz { display: flex; flex-direction: column; gap: 12px; align-items: flex-start; }
+.quiz .card__head { align-self: stretch; }
+.quiz p, .quiz ul { margin: 0; }
+.quiz__answer { align-self: stretch; background: var(--soft); border-radius: 12px; padding: 14px; }
+.quiz__row { display: flex; gap: 10px; flex-wrap: wrap; }
+.quiz__edit { grid-template-columns: 1fr 1fr auto; align-items: start; }
+fieldset.card { margin: 0; }
+.form > .btn { align-self: flex-start; }
+
 /* Teléfono: la barra lateral pasa a pestañas abajo. */
 @media (max-width: 720px) {
   .shell { flex-direction: column; }
@@ -132,7 +156,7 @@ textarea.field { resize: vertical; }
   .side__out { margin-top: 0; }
   .main { padding-bottom: 96px; }
   .goal [role='status'] { display: none; }
-  .split, .form__pair { grid-template-columns: 1fr; }
+  .split, .form__pair, .quiz__edit { grid-template-columns: 1fr; }
   .stats { gap: 8px; }
   .stat { padding: 14px; }
   .stat strong { font-size: 26px; }

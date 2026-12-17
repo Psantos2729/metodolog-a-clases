@@ -1,7 +1,8 @@
-import { Link, useParams } from 'react-router-dom';
+import { Link, useNavigate, useParams } from 'react-router-dom';
 import { grade, WEIGHT } from '@/features/grades/grade';
 import { fmtDate } from '@/features/items/dates';
 import { useItems } from '@/features/items/useItems';
+import { createLesson, useSubjectLessons } from '@/features/lessons/api';
 import { useSubjects } from './useSubjects';
 
 function Bar({ label, part }: { label: string; part: { earned: number; graded: number; listed: number; max: number } }) {
@@ -25,6 +26,8 @@ export function SubjectPage() {
   const { id } = useParams();
   const { subjects, error: e1 } = useSubjects();
   const { items, error: e2 } = useItems();
+  const lessons = useSubjectLessons(id);
+  const navigate = useNavigate();
   const subject = subjects?.find((s) => s.id === id);
   if (e1 || e2) return <p className="warn">{e1 ?? e2}</p>;
   if (!subjects || !items) return <p className="muted">Cargando…</p>;
@@ -32,6 +35,11 @@ export function SubjectPage() {
 
   const mine = items.filter((i) => i.subject_id === subject.id);
   const g = grade(mine, subject.goal);
+
+  async function newLesson() {
+    const lessonId = await createLesson(subject!.id);
+    if (lessonId) navigate(`/lecciones/${lessonId}?editar`);
+  }
 
   return (
     <>
@@ -54,6 +62,17 @@ export function SubjectPage() {
         <Bar label="Exámenes" part={{ ...g.byKind.examen, max: WEIGHT.examen }} />
         <Bar label="Tareas" part={{ ...g.byKind.tarea, max: WEIGHT.tarea }} />
       </section>
+      {subject.kind === 'normal' && (
+        <section className="card">
+          <div className="card__head"><h2>Lecciones</h2><button type="button" className="link-btn small" onClick={newLesson}>Nueva lección</button></div>
+          {lessons?.length === 0 && <p className="muted">Aún no hay lecciones.</p>}
+          <ul className="list list--flat">
+            {lessons?.map((l) => (
+              <li key={l.id} className="list__row"><Link to={`/lecciones/${l.id}`} className="list__name">{l.title}</Link></li>
+            ))}
+          </ul>
+        </section>
+      )}
       <section className="card">
         <div className="card__head"><h2>Tareas y exámenes</h2><Link to="/tareas" className="muted small">Agregar</Link></div>
         {mine.length === 0 && <p className="muted">Aún no hay nada anotado.</p>}
