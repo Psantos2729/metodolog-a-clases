@@ -5,6 +5,7 @@ import { HomePage } from '@/features/home/HomePage';
 import { ItemPage } from '@/features/items/ItemPage';
 import { TasksPage } from '@/features/items/TasksPage';
 import { LessonPage } from '@/features/lessons/LessonPage';
+import { ReviewPage } from '@/features/cards/ReviewPage';
 import { SubjectPage } from '@/features/subjects/SubjectPage';
 import { SubjectsPage } from '@/features/subjects/SubjectsPage';
 import { Layout } from './Layout';
@@ -28,6 +29,7 @@ export function App() {
             <Route path="materias" element={<SubjectsPage />} />
             <Route path="materias/:id" element={<SubjectPage />} />
             <Route path="lecciones/:id" element={<LessonPage />} />
+            <Route path="repaso" element={<ReviewPage />} />
           </Route>
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>

@@ -5,6 +5,7 @@ const links = [
   { to: '/', label: 'Hoy' },
   { to: '/tareas', label: 'Tareas' },
   { to: '/materias', label: 'Materias' },
+  { to: '/repaso', label: 'Repaso' },
 ];
 
 export function Logo() {

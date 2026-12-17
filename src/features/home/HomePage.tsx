@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { useCardCounts } from '@/features/cards/api';
 import { grade } from '@/features/grades/grade';
 import { daysUntil, fmtDate } from '@/features/items/dates';
 import type { Item } from '@/features/items/types';
@@ -10,6 +11,7 @@ const when = (d: number) => (d < 0 ? 'vencida' : d === 0 ? 'hoy' : d === 1 ? 'ma
 export function HomePage() {
   const { subjects, error: e1 } = useSubjects();
   const { items, error: e2 } = useItems();
+  const cards = useCardCounts();
   const today = new Date().toLocaleDateString('es-GT', { weekday: 'long', day: 'numeric', month: 'long' });
   const byId = new Map(subjects?.map((s) => [s.id, s]) ?? []);
   const open = (items ?? []).filter((i) => i.status !== 'entregada' && i.points_got === null);
@@ -33,6 +35,11 @@ export function HomePage() {
         <h1>Hoy</h1>
       </header>
       {(e1 || e2) && <p className="warn">{e1 ?? e2}</p>}
+      {cards && cards.due > 0 && (
+        <Link to="/repaso" className="card due">
+          <strong>{cards.due}</strong> tarjetas por repasar <span className="btn btn--acc">Repasar</span>
+        </Link>
+      )}
       <section className="hero">
         <h2>Planeado para hoy</h2>
         {planned.length === 0

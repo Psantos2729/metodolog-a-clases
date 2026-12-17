@@ -1,5 +1,7 @@
 import { useState } from 'react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
+import { syncLessonCards } from '@/features/cards/api';
+import { showHoles } from '@/features/cards/extract';
 import { useSubjects } from '@/features/subjects/useSubjects';
 import { Markdown } from '@/ui/Markdown';
 import { useLesson } from './api';
@@ -14,6 +16,7 @@ export function LessonPage() {
   const { subjects } = useSubjects();
   const { lesson, error, save, remove } = useLesson(id);
   const [editing, setEditing] = useState(params.has('editar'));
+  const [cardsMsg, setCardsMsg] = useState('');
   if (error) return <p className="warn">{error}. <Link to="/materias">Volver a Materias</Link></p>;
   if (!lesson) return <p className="muted">Cargando…</p>;
   const subject = subjects?.find((s) => s.id === lesson.subject_id);
@@ -35,8 +38,11 @@ export function LessonPage() {
           onCancel={() => setEditing(false)}
           onSave={async (patch) => {
             const ok = await save(patch);
-            if (ok) setEditing(false);
-            return ok;
+            if (!ok) return false;
+            setEditing(false);
+            const n = await syncLessonCards(lesson.id, lesson.subject_id, patch.body ?? lesson.body);
+            setCardsMsg(n === null ? 'Se guardó la lección, pero no sus tarjetas. Vuelve a guardar.' : n ? `${n} tarjetas de esta lección al día.` : '');
+            return true;
           }}
         />
       ) : (
@@ -47,8 +53,9 @@ export function LessonPage() {
             <button type="button" className="btn btn--ghost" onClick={() => downloadMd(lesson)}>Exportar .md</button>
             <button type="button" className="btn btn--risk" onClick={del}>Borrar</button>
           </div>
+          {cardsMsg && <p className="muted small" role="status">{cardsMsg}</p>}
           <article className="card">
-            {lesson.body.trim() ? <Markdown text={lesson.body} /> : <p className="muted">Sin apuntes todavía. Toca Editar para escribir.</p>}
+            {lesson.body.trim() ? <Markdown text={showHoles(lesson.body)} /> : <p className="muted">Sin apuntes todavía. Toca Editar para escribir.</p>}
           </article>
           <SelfQuiz quiz={lesson.quiz} />
         </>
