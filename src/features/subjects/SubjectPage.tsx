@@ -1,0 +1,73 @@
+import { Link, useParams } from 'react-router-dom';
+import { grade, WEIGHT } from '@/features/grades/grade';
+import { fmtDate } from '@/features/items/dates';
+import { useItems } from '@/features/items/useItems';
+import { useSubjects } from './useSubjects';
+
+function Bar({ label, part }: { label: string; part: { earned: number; graded: number; listed: number; max: number } }) {
+  const pct = (n: number) => `${(n / part.max) * 100}%`;
+  return (
+    <div className="bar">
+      <div className="bar__head">
+        <span>{label}</span>
+        <span className="muted small">{part.earned} ganados · {part.graded} calificados · {part.listed} de {part.max} anotados</span>
+      </div>
+      <div className="bar__track" role="img" aria-label={`${label}: ${part.earned} de ${part.max}`}>
+        <span className="bar__lost" style={{ width: pct(Math.min(part.graded, part.max)) }} />
+        <span className="bar__got" style={{ width: pct(Math.min(part.earned, part.max)) }} />
+      </div>
+      {part.listed > part.max && <p className="warn small">Anotaste {part.listed} puntos y esta parte vale {part.max}. Revisa cuánto vale cada una.</p>}
+    </div>
+  );
+}
+
+export function SubjectPage() {
+  const { id } = useParams();
+  const { subjects, error: e1 } = useSubjects();
+  const { items, error: e2 } = useItems();
+  const subject = subjects?.find((s) => s.id === id);
+  if (e1 || e2) return <p className="warn">{e1 ?? e2}</p>;
+  if (!subjects || !items) return <p className="muted">Cargando…</p>;
+  if (!subject) return <p>No existe. <Link to="/materias">Volver a Materias</Link></p>;
+
+  const mine = items.filter((i) => i.subject_id === subject.id);
+  const g = grade(mine, subject.goal);
+
+  return (
+    <>
+      <header className="page-head">
+        <Link to="/materias" className="muted small">← Materias</Link>
+        <h1><span className="dot dot--big" style={{ background: subject.color }} /> {subject.name}</h1>
+      </header>
+      <section className="stats">
+        <div className="card stat"><span className="muted small">Nota actual</span><strong>{g.current === null ? '—' : g.current.toFixed(0)}</strong><span className="muted small">sobre lo calificado</span></div>
+        <div className="card stat"><span className="muted small">Meta</span><strong>{subject.goal}</strong><Link to="/materias" className="muted small">cambiar</Link></div>
+        <div className={`card stat${g.needed !== null && g.needed > 100 ? ' stat--risk' : ''}`}>
+          <span className="muted small">Necesitas</span>
+          <strong>{g.needed === null ? '—' : `${g.needed.toFixed(0)} %`}</strong>
+          <span className="muted small">
+            {g.needed === null ? 'ya no queda nada por calificar' : g.needed > 100 ? `máximo posible: ${g.maxReachable.toFixed(1)}` : `en los ${100 - g.graded} puntos que quedan`}
+          </span>
+        </div>
+      </section>
+      <section className="card">
+        <Bar label="Exámenes" part={{ ...g.byKind.examen, max: WEIGHT.examen }} />
+        <Bar label="Tareas" part={{ ...g.byKind.tarea, max: WEIGHT.tarea }} />
+      </section>
+      <section className="card">
+        <div className="card__head"><h2>Tareas y exámenes</h2><Link to="/tareas" className="muted small">Agregar</Link></div>
+        {mine.length === 0 && <p className="muted">Aún no hay nada anotado.</p>}
+        <ul className="list list--flat">
+          {mine.map((i) => (
+            <li key={i.id} className="list__row">
+              <Link to={`/tareas/${i.id}`} className="list__name">
+                {i.title}<span className="muted small"> · {i.kind === 'examen' ? 'Examen' : 'Tarea'}</span>
+              </Link>
+              <span className="muted small">{i.points_got !== null ? `${i.points_got}/${i.points_max}` : `${fmtDate(i.due_at)} · vale ${i.points_max}`}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+    </>
+  );
+}
