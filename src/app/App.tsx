@@ -8,6 +8,7 @@ import { LessonPage } from '@/features/lessons/LessonPage';
 import { ReviewPage } from '@/features/cards/ReviewPage';
 import { BoardPage } from '@/features/board/BoardPage';
 import { BoardsPage } from '@/features/board/BoardsPage';
+import { JournalPage } from '@/features/journal/JournalPage';
 import { SubjectPage } from '@/features/subjects/SubjectPage';
 import { SubjectsPage } from '@/features/subjects/SubjectsPage';
 import { Layout } from './Layout';
@@ -36,6 +37,7 @@ export function App() {
             <Route path="lecciones/:id" element={<LessonPage />} />
             <Route path="repaso" element={<ReviewPage />} />
             <Route path="pizarras" element={<BoardsPage />} />
+            <Route path="bitacora" element={<JournalPage />} />
           </Route>
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>

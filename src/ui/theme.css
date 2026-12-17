@@ -155,6 +155,15 @@ fieldset.card { margin: 0; }
 .due strong { font: 700 28px 'Space Grotesk', sans-serif; }
 .due .btn { margin-left: auto; display: inline-flex; align-items: center; }
 
+/* Bitácora */
+.moods { display: flex; gap: 6px; margin-top: 8px; }
+.mood { width: 48px; height: 48px; font-size: 24px; border-radius: 12px; border: 1px solid var(--line); background: var(--bg); cursor: pointer; filter: grayscale(0.7); }
+.mood[aria-checked='true'] { background: var(--acc); border-color: var(--acc); filter: none; }
+.week { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; }
+.journal-row { align-items: flex-start; }
+.journal-row .list__name { display: flex; flex-direction: column; font-weight: 400; }
+.mood-mark { font-size: 22px; width: 28px; text-align: center; }
+
 /* Teléfono: la barra lateral pasa a pestañas abajo. */
 @media (max-width: 720px) {
   .shell { flex-direction: column; }
@@ -163,7 +172,7 @@ fieldset.card { margin: 0; }
     padding: 6px 8px calc(6px + env(safe-area-inset-bottom)); gap: 4px;
   }
   .side .brand { display: none; }
-  .side__link { flex: 1; text-align: center; padding: 12px 2px; font-size: 14px; }
+  .side__link { flex: 1; text-align: center; padding: 12px 2px; font-size: 13px; }
   .side__out { margin-top: 0; }
   .main { padding-bottom: 96px; }
   .goal [role='status'] { display: none; }

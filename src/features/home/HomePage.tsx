@@ -4,6 +4,7 @@ import { grade } from '@/features/grades/grade';
 import { daysUntil, fmtDate } from '@/features/items/dates';
 import type { Item } from '@/features/items/types';
 import { useItems } from '@/features/items/useItems';
+import { JournalCard } from '@/features/journal/JournalCard';
 import { useSubjects } from '@/features/subjects/useSubjects';
 
 const when = (d: number) => (d < 0 ? 'vencida' : d === 0 ? 'hoy' : d === 1 ? 'mañana' : `en ${d} días`);
@@ -50,6 +51,7 @@ export function HomePage() {
         <div className="card__head"><h2>Próximas entregas</h2><Link to="/tareas" className="muted small">Todas</Link></div>
         {soon.length === 0 ? <p className="muted">Nada en los próximos 7 días.</p> : <ul className="list list--flat">{soon.map((i) => row(i, i.due_at))}</ul>}
       </section>
+      <JournalCard />
       <section className="card">
         <div className="card__head"><h2>Notas y metas</h2><Link to="/materias" className="muted small">Cambiar metas</Link></div>
         <ul className="goals">
