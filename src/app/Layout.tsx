@@ -3,6 +3,7 @@ import { useAuth } from '@/features/auth/AuthProvider';
 
 const links = [
   { to: '/', label: 'Hoy' },
+  { to: '/tareas', label: 'Tareas' },
   { to: '/materias', label: 'Materias' },
 ];
 

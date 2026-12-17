@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { KIND_LABEL, type Subject } from './defaults';
 import { useSubjects } from './useSubjects';
 
@@ -49,10 +50,10 @@ export function SubjectsPage() {
           {subjects.map((s) => (
             <li key={s.id} className="list__row">
               <span className="dot" style={{ background: s.color }} />
-              <span className="list__name">
+              <Link to={`/materias/${s.id}`} className="list__name">
                 {s.name}
                 {KIND_LABEL[s.kind] && <span className="muted small"> · {KIND_LABEL[s.kind]}</span>}
-              </span>
+              </Link>
               <GoalInput subject={s} onSave={(goal) => setGoal(s.id, goal)} />
             </li>
           ))}
