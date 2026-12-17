@@ -4,6 +4,7 @@ import { fmtDate } from '@/features/items/dates';
 import { useItems } from '@/features/items/useItems';
 import { createLesson, useSubjectLessons } from '@/features/lessons/api';
 import { SubjectCards } from '@/features/cards/SubjectCards';
+import { SubjectTemplates } from '@/features/templates/Templates';
 import { useSubjects } from './useSubjects';
 
 function Bar({ label, part }: { label: string; part: { earned: number; graded: number; listed: number; max: number } }) {
@@ -75,6 +76,7 @@ export function SubjectPage() {
         </section>
       )}
       {subject.kind === 'normal' && <SubjectCards subjectId={subject.id} />}
+      {subject.kind !== 'registro' && <SubjectTemplates subjectId={subject.id} />}
       <section className="card">
         <div className="card__head"><h2>Tareas y exámenes</h2><Link to="/tareas" className="muted small">Agregar</Link></div>
         {mine.length === 0 && <p className="muted">Aún no hay nada anotado.</p>}

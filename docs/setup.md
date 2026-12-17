@@ -28,6 +28,17 @@ Un proyecto gratis se pausa tras 7 días sin uso; con uso diario no pasa.
 2. Settings → Secrets and variables → Actions: crea `VITE_SUPABASE_URL` y `VITE_SUPABASE_ANON_KEY`.
 3. Al fusionar a `main` se publica en `https://psantos2729.github.io/metodolog-a-clases/`.
 
+## 4. Moodle por enlace (función `moodle-ics`)
+
+El navegador no puede leer el calendario de Moodle directo (CORS), así que una función de Supabase lo trae.
+Solo lee tu propio enlace (usa tu sesión) y solo acepta enlaces `…/calendar/export_execute.php?…`.
+
+1. Supabase → Edge Functions → **Deploy a new function** → **Via Editor**.
+2. Nombre: `moodle-ics`. Borra el ejemplo y pega todo `supabase/functions/moodle-ics/index.ts`. **Deploy**.
+3. En la app: Ajustes → Moodle → pega el enlace del calendario → **Guardar y actualizar**.
+
+Sin la función igual puedes importar el archivo `.ics` o pegar su texto en Ajustes.
+
 ## En tu compu
 
 Copia `.env.example` como `.env.local`, llena los dos valores y corre `npm install` y `npm run dev`.

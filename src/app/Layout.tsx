@@ -1,6 +1,7 @@
 import { NavLink, Outlet } from 'react-router-dom';
 import { useAuth } from '@/features/auth/AuthProvider';
 import { FloatingBoard } from '@/features/board/FloatingBoard';
+import { useMoodleAutoSync } from '@/features/moodle/api';
 
 const links = [
   { to: '/', label: 'Hoy' },
@@ -8,6 +9,7 @@ const links = [
   { to: '/materias', label: 'Materias' },
   { to: '/repaso', label: 'Repaso' },
   { to: '/bitacora', label: 'Bitácora' },
+  { to: '/ajustes', label: 'Ajustes' },
 ];
 
 export function Logo() {
@@ -21,6 +23,7 @@ export function Logo() {
 
 export function Layout() {
   const { signOut } = useAuth();
+  useMoodleAutoSync();
   return (
     <div className="shell">
       <nav className="side" aria-label="Principal">

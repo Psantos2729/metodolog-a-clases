@@ -164,6 +164,9 @@ fieldset.card { margin: 0; }
 .journal-row .list__name { display: flex; flex-direction: column; font-weight: 400; }
 .mood-mark { font-size: 22px; width: 28px; text-align: center; }
 
+/* Ajustes */
+.file-btn { display: inline-flex; align-items: center; cursor: pointer; }
+
 /* Teléfono: la barra lateral pasa a pestañas abajo. */
 @media (max-width: 720px) {
   .shell { flex-direction: column; }
@@ -173,7 +176,7 @@ fieldset.card { margin: 0; }
   }
   .side .brand { display: none; }
   .side__link { flex: 1; text-align: center; padding: 12px 2px; font-size: 13px; }
-  .side__out { margin-top: 0; }
+  .side__out { display: none; }
   .main { padding-bottom: 96px; }
   .goal [role='status'] { display: none; }
   .split, .form__pair, .quiz__edit { grid-template-columns: 1fr; }
