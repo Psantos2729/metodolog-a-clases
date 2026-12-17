@@ -1,0 +1,95 @@
+/* Pizarra de prep-olimpiadas con colores de pizarrón: fondo verde oscuro, tiza clara, amarillo para lo activo. */
+:root {
+  --chalk: #17342c; --zone: var(--acc); --text: #e6efea; --line-strong: #3d5a50;
+  --muted: #a9c0b6; --pixel: Inter, system-ui, sans-serif; --serif: Georgia, serif;
+}
+
+.board-box { display: flex; flex-direction: column; gap: 8px; min-height: 0; }
+.board-scroll { max-height: 72vh; overflow-y: auto; border: 2px solid var(--line); background: var(--chalk); }
+.board-wrap { position: relative; background-color: var(--chalk); }
+.board { display: block; width: 100%; height: auto; background: transparent; touch-action: none; cursor: crosshair; }
+.board--texto { cursor: text; }
+.board--goma { cursor: cell; }
+/* 1200 px de ancho = 24 cuadros de 50; --rows = alto / 50, así los cuadros siguen siendo cuadrados */
+.board--cuadricula, .board--ejes {
+  background-image: linear-gradient(#2c4d42 1px, transparent 1px), linear-gradient(90deg, #2c4d42 1px, transparent 1px);
+  background-size: calc(100% / 24) calc(100% / var(--rows));
+}
+.board--ejes {
+  background-image: linear-gradient(#6f8f83, #6f8f83), linear-gradient(#6f8f83, #6f8f83),
+    linear-gradient(#2c4d42 1px, transparent 1px), linear-gradient(90deg, #2c4d42 1px, transparent 1px);
+  background-size: 100% 2px, 2px 100%, calc(100% / 24) calc(100% / var(--rows)), calc(100% / 24) calc(100% / var(--rows));
+  background-position: 0 var(--axis), 50% 0, 0 0, 0 0;
+  background-repeat: no-repeat, no-repeat, repeat, repeat;
+}
+.board-text { position: absolute; transform: translateY(-50%); min-width: 220px; background: rgba(24, 58, 50, 0.92); border: 2px dashed var(--zone);
+  font: 20px var(--serif); padding: 2px 6px; resize: none; outline: none; }
+.board-more { width: 100%; padding: 8px; background: transparent; color: var(--muted); border: 0; border-top: 2px dashed var(--line); font: 14px var(--pixel); cursor: pointer; }
+.board-more:hover { color: var(--zone); }
+
+/* Barra: botones cuadrados pequeños agrupados */
+.board-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.board-bar__group { display: inline-flex; gap: 4px; padding-right: 8px; border-right: 2px solid var(--line); }
+.bt { min-width: 36px; height: 36px; padding: 0 8px; display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+  background: var(--chalk); color: var(--text); border: 2px solid var(--line-strong); font: 16px var(--pixel); cursor: pointer; list-style: none; }
+.bt::-webkit-details-marker { display: none; }
+.bt:hover { border-color: var(--zone); }
+.bt--on { border-color: var(--zone); background: var(--zone); color: #000; }
+.bt--select { font-size: 14px; }
+.swatch { width: 26px; height: 26px; border: 2px solid #000; cursor: pointer;  }
+.swatch--on { outline: 3px solid var(--zone); outline-offset: 1px; }
+
+/* Menú desplegable (<details>) */
+.menu { position: relative; display: inline-block; }
+.menu[open] > .bt { border-color: var(--zone); }
+.menu__list { position: absolute; top: calc(100% + 4px); left: 0; z-index: 20; min-width: 190px; display: flex; flex-direction: column;
+  background: var(--chalk); border: 2px solid var(--zone); box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18); }
+.menu--right .menu__list { left: auto; right: 0; }
+.menu__list > button { text-align: left; padding: 10px 12px; background: none; border: 0; color: var(--text); font: 15px var(--pixel); cursor: pointer; }
+.menu__list > button:hover:not(:disabled) { background: var(--zone); color: #000; }
+.menu--open-btn > .bt { height: 44px; padding: 0 14px; border-width: 3px; border-color: var(--zone); color: var(--zone); box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18); }
+
+/* Modos */
+.tool-list { display: flex; flex-direction: column; gap: 6px; }
+.board-open { align-self: flex-start; }
+.board-dock { position: fixed; top: 64px; right: 12px; bottom: 12px; width: calc(46vw - 24px); z-index: 9; overflow: hidden; }
+.board-dock .board-box { flex: 1; }
+.board-dock .board-scroll { max-height: none; flex: 1; }
+body.has-dock .main { margin-right: 46vw; }
+.dock-only { display: none; }
+@media (min-width: 1100px) { .dock-only { display: block; } }
+@media (max-width: 1099px) {
+  .board-dock { position: static; width: auto; }
+}
+/* En su ventana: llena el alto disponible */
+.board-box--fit { flex: 1; }
+.board-box--fit .board-scroll { max-height: none; flex: 1; }
+.board-page { height: 100vh; padding: 10px 14px; display: flex; flex-direction: column; gap: 8px; box-sizing: border-box; }
+.board-page details { max-width: 900px; }
+.board-thumb { width: 180px; background: var(--chalk); border: 2px solid var(--line); object-fit: contain; object-position: top; aspect-ratio: 5 / 3; }
+.board-scroll { overflow: auto; }
+.bt--label { min-width: 52px; font-size: 13px; cursor: default; border-color: transparent; }
+.bt:disabled { opacity: 0.4; cursor: default; }
+.board-hint { margin: 0; }
+.bt--width i { display: block; width: 18px; border-radius: 4px; }
+.board--punto { cursor: copy; }
+/* Botón flotante: abajo a la derecha en todas las páginas; el menú se abre hacia arriba. */
+.board-fab { position: fixed; right: 18px; bottom: 18px; z-index: 11; }
+.menu--fab > .bt { width: 56px; height: 56px; font-size: 26px; border: 3px solid var(--zone); color: var(--zone); background: var(--chalk); box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18); }
+.menu--fab .menu__list { top: auto; bottom: calc(100% + 6px); left: auto; right: 0; }
+.board-fab .board-dock { z-index: 12; }
+
+/* Ajustes a la paleta Pizarra (van al final para ganar) */
+.board-box .bt, .menu .bt, .board-text { color: var(--text); border-radius: 8px; }
+.menu__list { border-radius: 10px; overflow: hidden; }
+.panel { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 14px; display: flex; flex-direction: column; gap: 8px; }
+.row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.between { justify-content: space-between; }
+.tag { font-size: 13px; padding: 2px 8px; border-radius: 999px; background: var(--soft); color: var(--mut); }
+.board-scroll { border-radius: 12px; }
+.board-page .board-scroll { border-color: var(--line); }
+.menu__list > button:hover:not(:disabled) { color: var(--acc-ink); }
+.bt.bt--on { color: var(--acc-ink); }
+.board-thumb { border-radius: 8px; }
+.board-row { background: none; border: 0; padding: 12px 0; border-bottom: 1px solid var(--line); }
+@media (max-width: 720px) { .board-fab { bottom: calc(84px + env(safe-area-inset-bottom)); } }
