@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { dayKey, summarize, weekOf } from './week';
+import { dayKey, streak, summarize, weekOf } from './week';
 
 const sunday = new Date(2026, 11, 20, 18, 0); // domingo 20 de diciembre
 
@@ -28,5 +28,14 @@ describe('semana', () => {
     );
     expect(s).toMatchObject({ days: 2, minutes: 30, mood: 3 });
     expect([s.done, s.late, s.next].map((l) => l.map((i) => i.title))).toEqual([['Hecha'], ['Vencida'], ['Próxima']]);
+  });
+});
+
+describe('streak', () => {
+  const today = new Date(2026, 11, 17);
+  it('cuenta hasta hoy o hasta ayer', () => {
+    expect(streak(['2026-12-17', '2026-12-16', '2026-12-15', '2026-12-13'], today)).toBe(3);
+    expect(streak(['2026-12-16', '2026-12-15'], today)).toBe(2);
+    expect(streak(['2026-12-15'], today)).toBe(0);
   });
 });

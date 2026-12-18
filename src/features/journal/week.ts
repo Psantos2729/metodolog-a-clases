@@ -38,3 +38,15 @@ export function summarize(entries: Entry[], items: ItemLike[], today: Date): Wee
     next: items.filter((i) => !closed(i) && day(i) >= now && day(i) <= soon),
   };
 }
+
+/** Días seguidos con bitácora hasta hoy (o hasta ayer, si hoy aún no escribes). */
+export function streak(days: string[], today: Date): number {
+  const set = new Set(days);
+  let d = set.has(dayKey(today)) ? today : addDays(today, -1);
+  let n = 0;
+  while (set.has(dayKey(d))) {
+    n++;
+    d = addDays(d, -1);
+  }
+  return n;
+}

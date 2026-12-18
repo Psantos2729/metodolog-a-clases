@@ -4,7 +4,8 @@ import { WEIGHT } from '@/features/grades/grade';
 import { useSubjects } from '@/features/subjects/useSubjects';
 import { StartButtons } from '@/features/templates/Templates';
 import { ExamTopics } from '@/features/exam/ExamTopics';
-import { fromLocalInput, toLocalInput } from './dates';
+import { BeforeExam } from '@/features/exam/BeforeExam';
+import { daysUntil, fromLocalInput, toLocalInput } from './dates';
 import { Simulator } from './Simulator';
 import { STATUS_LABEL, type Item, type ItemStatus } from './types';
 import { useItems } from './useItems';
@@ -127,6 +128,7 @@ export function ItemPage() {
           <button type="button" className="btn btn--risk" onClick={del}>Borrar</button>
         </form>
         <div className="form">
+          {item.kind === 'examen' && item.points_got === null && item.due_at && [0, 1].includes(daysUntil(item.due_at)) && <BeforeExam />}
           {item.kind === 'examen' && <ExamTopics item={item} />}
           {item.points_got === null && item.points_max > 0 && subject && (
             <Simulator item={item} siblings={siblings} goal={subject.goal} />
