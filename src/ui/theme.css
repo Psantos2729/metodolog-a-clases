@@ -167,6 +167,14 @@ fieldset.card { margin: 0; }
 /* Ajustes */
 .file-btn { display: inline-flex; align-items: center; cursor: pointer; }
 
+/* Modo examen */
+.topics { border: 0; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 6px; }
+.topic { display: flex; gap: 10px; align-items: center; min-height: 36px; }
+.topic input { width: 20px; height: 20px; accent-color: var(--side); }
+.plan { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; }
+.exam-row .list__name { display: flex; flex-direction: column; gap: 2px; font-weight: 600; }
+.exam-row .small { font-weight: 400; }
+
 /* Teléfono: la barra lateral pasa a pestañas abajo. */
 @media (max-width: 720px) {
   .shell { flex-direction: column; }
