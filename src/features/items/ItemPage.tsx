@@ -1,6 +1,7 @@
 import { useState, type ReactNode } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { useSubjects } from '@/features/subjects/useSubjects';
+import { StartButtons } from '@/features/templates/Templates';
 import { fromLocalInput, toLocalInput } from './dates';
 import { Simulator } from './Simulator';
 import { STATUS_LABEL, type Item, type ItemStatus } from './types';
@@ -108,6 +109,7 @@ export function ItemPage() {
             parse={(v) => (v === '' ? { ok: { doc_url: null } } : v.startsWith('https://') ? { ok: { doc_url: v } } : { err: 'Debe empezar con https://' })}
             save={save}
           />
+          {!item.doc_url && <StartButtons subjectId={item.subject_id} />}
           {item.doc_url && <a href={item.doc_url} target="_blank" rel="noreferrer" className="small">Abrir documento ↗</a>}
           <Field label="Notas" multiline value={item.notes} parse={(v) => (v.length <= 5000 ? { ok: { notes: v } } : { err: 'Máximo 5000 letras' })} save={save} />
           <button type="button" className="btn btn--risk" onClick={del}>Borrar</button>
