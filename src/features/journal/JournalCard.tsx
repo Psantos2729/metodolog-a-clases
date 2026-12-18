@@ -1,17 +1,18 @@
 import { Link } from 'react-router-dom';
 import { MOODS, useJournal } from './api';
-import { dayKey } from './week';
+import { dayKey, streak } from './week';
 
 /** En Hoy: el ánimo de un toque y el enlace a la bitácora; los domingos recuerda la revisión. */
 export function JournalCard() {
   const today = dayKey(new Date());
-  const { entries, save } = useJournal(today);
+  const { entries, save } = useJournal(dayKey(new Date(Date.now() - 60 * 864e5)));
+  const run = entries ? streak(entries.map((e) => e.day), new Date()) : 0;
   const entry = entries?.find((e) => e.day === today);
   const sunday = new Date().getDay() === 0;
   return (
     <section className="card">
       <div className="card__head">
-        <h2>Bitácora de hoy</h2>
+        <h2>Bitácora de hoy{run > 1 && <span className="muted small"> · {run} días seguidos</span>}</h2>
         <Link to="/bitacora" className="muted small">{entry?.studied ? 'Ver' : 'Escribir'}</Link>
       </div>
       <div className="moods" role="radiogroup" aria-label="¿Cómo te fue hoy?">

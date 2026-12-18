@@ -5,6 +5,7 @@ import { useItems } from '@/features/items/useItems';
 import { createLesson, useSubjectLessons } from '@/features/lessons/api';
 import { SubjectCards } from '@/features/cards/SubjectCards';
 import { SubjectTemplates } from '@/features/templates/Templates';
+import { Timer } from '@/features/journal/Timer';
 import { Structure } from './Structure';
 import { useSubjects } from './useSubjects';
 
@@ -50,6 +51,7 @@ export function SubjectPage() {
       <header className="page-head">
         <Link to="/materias" className="muted small">← Materias</Link>
         <h1><span className="dot dot--big" style={{ background: subject.color }} /> {subject.name}</h1>
+        <Timer subjectId={subject.id} name={subject.name} />
       </header>
       <section className="stats">
         <div className="card stat"><span className="muted small">Nota actual</span><strong>{g.current === null ? '—' : g.current.toFixed(0)}</strong><span className="muted small">sobre lo calificado</span></div>
