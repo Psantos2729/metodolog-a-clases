@@ -1,7 +1,7 @@
 import { supabase } from '@/lib/supabase';
 
 // Orden de restauración: primero lo que otras tablas referencian.
-export const TABLES = ['subjects', 'lessons', 'items', 'templates', 'cards', 'boards', 'journal', 'settings'] as const;
+export const TABLES = ['subjects', 'lessons', 'items', 'templates', 'cards', 'exam_topics', 'boards', 'journal', 'settings'] as const;
 type Data = Record<(typeof TABLES)[number], Record<string, unknown>[]>;
 export interface Backup { app: 'metodologia'; version: 1; exported_at: string; data: Data }
 

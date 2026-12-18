@@ -5,6 +5,7 @@ import { daysUntil, fmtDate } from '@/features/items/dates';
 import type { Item } from '@/features/items/types';
 import { useItems } from '@/features/items/useItems';
 import { JournalCard } from '@/features/journal/JournalCard';
+import { ExamsCard } from '@/features/exam/ExamsCard';
 import { useSubjects } from '@/features/subjects/useSubjects';
 
 const when = (d: number) => (d < 0 ? 'vencida' : d === 0 ? 'hoy' : d === 1 ? 'mañana' : `en ${d} días`);
@@ -41,6 +42,7 @@ export function HomePage() {
           <strong>{cards.due}</strong> tarjetas por repasar <span className="btn btn--acc">Repasar</span>
         </Link>
       )}
+      {items && <ExamsCard items={items} subjectName={(id) => byId.get(id)?.name ?? ''} />}
       <section className="hero">
         <h2>Planeado para hoy</h2>
         {planned.length === 0
