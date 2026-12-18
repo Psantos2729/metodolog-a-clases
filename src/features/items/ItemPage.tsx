@@ -1,5 +1,6 @@
 import { useState, type ReactNode } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
+import { WEIGHT } from '@/features/grades/grade';
 import { useSubjects } from '@/features/subjects/useSubjects';
 import { StartButtons } from '@/features/templates/Templates';
 import { ExamTopics } from '@/features/exam/ExamTopics';
@@ -63,6 +64,7 @@ export function ItemPage() {
   const subject = subjects.find((s) => s.id === item.subject_id);
   const save = (patch: Partial<Item>) => update(item.id, patch);
   const siblings = items.filter((i) => i.subject_id === item.subject_id);
+  const free = WEIGHT[item.kind] - siblings.filter((i) => i.kind === item.kind).reduce((n, i) => n + i.points_max, 0);
 
   async function del() {
     if (window.confirm(`¿Borrar «${item!.title}»? No se puede deshacer.`) && (await remove(item!.id))) navigate('/tareas');
@@ -82,15 +84,21 @@ export function ItemPage() {
             <Select label="Materia" value={item.subject_id} onChange={(v) => save({ subject_id: v })}>
               {subjects.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}
             </Select>
-            <Select label="Tipo" value={item.kind} onChange={(v) => save({ kind: v as Item['kind'] })}>
+            <Select label="Tipo" value={item.kind} onChange={(v) => save({ kind: v as Item['kind'], teacher: false })}>
               <option value="tarea">Tarea</option>
               <option value="examen">Examen</option>
             </Select>
           </div>
-          <div className="form__pair">
+          {item.kind === 'tarea' && (
+            <label className="check">
+              <input type="checkbox" checked={item.teacher} onChange={(e) => save({ teacher: e.target.checked })} />
+              <span>La pone el profesor (apreciativa, actitudinal…): sin fecha ni entrega</span>
+            </label>
+          )}
+          {!item.teacher && <div className="form__pair">
             <Field label="Entrega" type="datetime-local" value={toLocalInput(item.due_at)} parse={(v) => ({ ok: { due_at: fromLocalInput(v) } })} save={save} />
             <Field label="La hago el" type="datetime-local" value={toLocalInput(item.plan_at)} parse={(v) => ({ ok: { plan_at: fromLocalInput(v) } })} save={save} />
-          </div>
+          </div>}
           <div className="form__pair">
             <Field label="Vale (sobre 100 de la materia)" value={String(item.points_max)} parse={num('points_max', 100, false)} save={save} />
             <Field
@@ -101,17 +109,20 @@ export function ItemPage() {
               save={save}
             />
           </div>
-          <Select label="Estado" value={item.status} onChange={(v) => save({ status: v as ItemStatus })}>
+          {item.points_max === 0 && (
+            <p className="small warn">Sin valor todavía. {free > 0 ? `Quedan ${free} de ${WEIGHT[item.kind]} por asignar en ${item.kind === 'examen' ? 'exámenes' : 'tareas'}.` : ''}</p>
+          )}
+          {!item.teacher && <Select label="Estado" value={item.status} onChange={(v) => save({ status: v as ItemStatus })}>
             {Object.entries(STATUS_LABEL).map(([k, label]) => <option key={k} value={k}>{label}</option>)}
-          </Select>
-          <Field
+          </Select>}
+          {!item.teacher && <><Field
             label="Documento (enlace https)"
             value={item.doc_url ?? ''}
             parse={(v) => (v === '' ? { ok: { doc_url: null } } : v.startsWith('https://') ? { ok: { doc_url: v } } : { err: 'Debe empezar con https://' })}
             save={save}
           />
           {!item.doc_url && <StartButtons subjectId={item.subject_id} />}
-          {item.doc_url && <a href={item.doc_url} target="_blank" rel="noreferrer" className="small">Abrir documento ↗</a>}
+          {item.doc_url && <a href={item.doc_url} target="_blank" rel="noreferrer" className="small">Abrir documento ↗</a>}</>}
           <Field label="Notas" multiline value={item.notes} parse={(v) => (v.length <= 5000 ? { ok: { notes: v } } : { err: 'Máximo 5000 letras' })} save={save} />
           <button type="button" className="btn btn--risk" onClick={del}>Borrar</button>
         </form>

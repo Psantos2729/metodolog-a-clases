@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import { useCardCounts } from '@/features/cards/api';
 import { grade } from '@/features/grades/grade';
 import { daysUntil, fmtDate } from '@/features/items/dates';
-import type { Item } from '@/features/items/types';
+import { isOpen, type Item } from '@/features/items/types';
 import { useItems } from '@/features/items/useItems';
 import { JournalCard } from '@/features/journal/JournalCard';
 import { ExamsCard } from '@/features/exam/ExamsCard';
@@ -16,7 +16,7 @@ export function HomePage() {
   const cards = useCardCounts();
   const today = new Date().toLocaleDateString('es-GT', { weekday: 'long', day: 'numeric', month: 'long' });
   const byId = new Map(subjects?.map((s) => [s.id, s]) ?? []);
-  const open = (items ?? []).filter((i) => i.status !== 'entregada' && i.points_got === null);
+  const open = (items ?? []).filter(isOpen);
   const planned = open.filter((i) => i.plan_at && daysUntil(i.plan_at) <= 0);
   const soon = open.filter((i) => i.due_at && daysUntil(i.due_at) <= 7);
 
