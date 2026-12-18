@@ -5,7 +5,7 @@ import type { Item } from '@/features/items/types';
 type Add = (item: Partial<Item> & Pick<Item, 'subject_id' | 'title'>) => Promise<Item | null>;
 
 /** Arma la materia: 2 o 3 exámenes que suman 60 y rubros que pone el profesor (apreciativa…). */
-export function Structure({ subjectId, items, add }: { subjectId: string; items: Item[]; add: Add }) {
+export function Structure({ subjectId, period, items, add }: { subjectId: string; period: number | null; items: Item[]; add: Add }) {
   const [name, setName] = useState('Apreciativa');
   const [pts, setPts] = useState('');
   const hasExams = items.some((i) => i.kind === 'examen');
@@ -15,19 +15,19 @@ export function Structure({ subjectId, items, add }: { subjectId: string; items:
 
   async function exams(count: 2 | 3) {
     for (let k = 1; k <= count; k++) {
-      await add({ subject_id: subjectId, kind: 'examen', title: `Examen ${k}`, points_max: WEIGHT.examen / count });
+      await add({ subject_id: subjectId, kind: 'examen', title: `Examen ${k}`, points_max: WEIGHT.examen / count, period });
     }
   }
 
   async function rubro(e: React.FormEvent) {
     e.preventDefault();
     if (!valid) return;
-    if (await add({ subject_id: subjectId, kind: 'tarea', teacher: true, title: name.trim(), points_max: n })) setPts('');
+    if (await add({ subject_id: subjectId, kind: 'tarea', teacher: true, title: name.trim(), points_max: n, period })) setPts('');
   }
 
   return (
     <section className="card form">
-      <h2>Estructura</h2>
+      <h2>Estructura{period && ` del informe ${period}`}</h2>
       {!hasExams && (
         <div className="tools">
           <span className="muted small">¿Cuántos exámenes tiene?</span>

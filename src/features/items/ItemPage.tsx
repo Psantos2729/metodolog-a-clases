@@ -1,6 +1,8 @@
 import { useState, type ReactNode } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { WEIGHT } from '@/features/grades/grade';
+import { usePeriods } from '@/features/periods/api';
+import { COUNT, itemPeriod, periodOf } from '@/features/periods/periods';
 import { useSubjects } from '@/features/subjects/useSubjects';
 import { StartButtons } from '@/features/templates/Templates';
 import { ExamTopics } from '@/features/exam/ExamTopics';
@@ -57,14 +59,18 @@ export function ItemPage() {
   const navigate = useNavigate();
   const { subjects } = useSubjects();
   const { items, error, update, remove } = useItems();
+  const { periods } = usePeriods();
   const item = items?.find((i) => i.id === id);
   if (error) return <p className="warn">{error}</p>;
-  if (!items || !subjects) return <p className="muted">Cargando…</p>;
+  if (!items || !subjects || !periods) return <p className="muted">Cargando…</p>;
   if (!item) return <p>No existe. <Link to="/tareas">Volver a Tareas</Link></p>;
 
   const subject = subjects.find((s) => s.id === item.subject_id);
   const save = (patch: Partial<Item>) => update(item.id, patch);
-  const siblings = items.filter((i) => i.subject_id === item.subject_id);
+  const n = itemPeriod(item, periods);
+  // «Si sacas…» y los puntos por asignar se cuentan dentro del mismo informe (cada uno vale 100).
+  const siblings = items.filter((i) => i.subject_id === item.subject_id && itemPeriod(i, periods) === n);
+  const auto = periodOf(item.due_at, periods);
   const free = WEIGHT[item.kind] - siblings.filter((i) => i.kind === item.kind).reduce((n, i) => n + i.points_max, 0);
 
   async function del() {
@@ -90,6 +96,12 @@ export function ItemPage() {
               <option value="examen">Examen</option>
             </Select>
           </div>
+          {periods.length > 0 && (
+            <Select label="Informe" value={String(item.period ?? '')} onChange={(v) => save({ period: v ? Number(v) : null })}>
+              <option value="">{auto ? `Según la fecha (informe ${auto})` : 'Sin informe'}</option>
+              {Array.from({ length: COUNT }, (_, k) => <option key={k} value={k + 1}>Informe {k + 1}</option>)}
+            </Select>
+          )}
           {item.kind === 'tarea' && (
             <label className="check">
               <input type="checkbox" checked={item.teacher} onChange={(e) => save({ teacher: e.target.checked })} />

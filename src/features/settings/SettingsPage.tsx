@@ -3,6 +3,7 @@ import { useAuth } from '@/features/auth/AuthProvider';
 import { useItems } from '@/features/items/useItems';
 import { buildIcs } from '@/features/moodle/ics';
 import { MoodleSection } from '@/features/moodle/MoodleSection';
+import { PeriodsSection } from '@/features/periods/PeriodsSection';
 import { useSubjects } from '@/features/subjects/useSubjects';
 import { download, exportAll, parseBackup, restoreAll } from './backup';
 
@@ -47,6 +48,7 @@ export function SettingsPage() {
   return (
     <>
       <header className="page-head"><h1>Ajustes</h1></header>
+      <PeriodsSection />
       <MoodleSection />
       <section className="card form">
         <h2>Calendario del teléfono</h2>

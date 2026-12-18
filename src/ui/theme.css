@@ -195,3 +195,7 @@ fieldset.card { margin: 0; }
 }
 .check { display: flex; gap: 10px; align-items: center; min-height: 44px; }
 .check input { width: 20px; height: 20px; accent-color: var(--acc); }
+.period-row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; align-items: center; }
+@media (max-width: 600px) { .period-row { grid-template-columns: 1fr 1fr; } .period-row > span { grid-column: 1 / -1; } }
+.halves { display: flex; gap: 18px; flex-wrap: wrap; }
+.halves > div { display: flex; flex-direction: column; }

@@ -39,6 +39,11 @@ begin
   exception when check_violation then null;
   end;
   update public.items set teacher = true;
+  begin
+    update public.items set period = 7;
+    raise exception 'FALLO: aceptó el informe 7';
+  exception when check_violation then null;
+  end;
   delete from public.subjects;
   assert (select count(*) from public.items) = 0, 'al borrar la materia se borran sus tareas';
 end $$;

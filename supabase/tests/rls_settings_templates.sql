@@ -27,6 +27,11 @@ set request.jwt.claim.sub = '00000000-0000-0000-0000-0000000000b7';
 do $$
 begin
   begin
+    update public.settings set periods = '[1,2,3,4,5,6,7]';
+    raise exception 'FALLO: aceptó 7 informes';
+  exception when check_violation then null;
+  end;
+  begin
     update public.settings set moodle_url = 'https://evil.com/robar';
     raise exception 'FALLO: aceptó un enlace que no es del calendario de Moodle';
   exception when check_violation then null;
