@@ -31,4 +31,11 @@ describe('grade', () => {
     expect(grade([{ kind: 'examen', points_max: 60, points_got: 60 }], 50).needed).toBe(0);
     expect(grade([{ kind: 'examen', points_max: 100, points_got: 70 }], 85).needed).toBeNull();
   });
+
+  it('examen necesario si mantienes el promedio de tareas', () => {
+    // Tareas: 16.5 de 20 (82.5 %) → quedan 20 que darían 16.5. Exámenes: 15.5 de 20, quedan 40.
+    // 85 − 32 − 16.5 = 36.5 sobre 40 → 91.25 %.
+    expect(grade(fisica, 85).examNeed).toBeCloseTo(91.25, 2);
+    expect(grade([], 85).examNeed).toBeNull();
+  });
 });

@@ -13,7 +13,11 @@ export interface Item {
   status: ItemStatus;
   doc_url: string | null;
   notes: string;
+  teacher: boolean; // rubro que pone el profesor: sin fecha ni entrega
 }
+
+/** Lo que aún hay que hacer: ni entregado, ni calificado, ni rubro del profesor. */
+export const isOpen = (i: Item) => !i.teacher && i.status !== 'entregada' && i.points_got === null;
 
 export const STATUS_LABEL: Record<ItemStatus, string> = {
   pendiente: 'Pendiente',

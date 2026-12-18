@@ -5,6 +5,7 @@ import { useItems } from '@/features/items/useItems';
 import { createLesson, useSubjectLessons } from '@/features/lessons/api';
 import { SubjectCards } from '@/features/cards/SubjectCards';
 import { SubjectTemplates } from '@/features/templates/Templates';
+import { Structure } from './Structure';
 import { useSubjects } from './useSubjects';
 
 function Bar({ label, part }: { label: string; part: { earned: number; graded: number; listed: number; max: number } }) {
@@ -19,6 +20,7 @@ function Bar({ label, part }: { label: string; part: { earned: number; graded: n
         <span className="bar__lost" style={{ width: pct(Math.min(part.graded, part.max)) }} />
         <span className="bar__got" style={{ width: pct(Math.min(part.earned, part.max)) }} />
       </div>
+      {part.listed < part.max && <p className="muted small">Faltan {part.max - part.listed} de {part.max} puntos por asignar.</p>}
       {part.listed > part.max && <p className="warn small">Anotaste {part.listed} puntos y esta parte vale {part.max}. Revisa cuánto vale cada una.</p>}
     </div>
   );
@@ -27,7 +29,7 @@ function Bar({ label, part }: { label: string; part: { earned: number; graded: n
 export function SubjectPage() {
   const { id } = useParams();
   const { subjects, error: e1 } = useSubjects();
-  const { items, error: e2 } = useItems();
+  const { items, error: e2, add } = useItems();
   const lessons = useSubjectLessons(id);
   const navigate = useNavigate();
   const subject = subjects?.find((s) => s.id === id);
@@ -62,8 +64,12 @@ export function SubjectPage() {
       </section>
       <section className="card">
         <Bar label="Exámenes" part={{ ...g.byKind.examen, max: WEIGHT.examen }} />
+        {g.examNeed !== null && g.needed !== null && (
+          <p className="small">Si en tareas mantienes tu promedio, en los exámenes que faltan necesitas <strong>{g.examNeed.toFixed(0)} %</strong>.</p>
+        )}
         <Bar label="Tareas" part={{ ...g.byKind.tarea, max: WEIGHT.tarea }} />
       </section>
+      {subject.kind !== 'registro' && <Structure subjectId={subject.id} items={mine} add={add} />}
       {subject.kind === 'normal' && (
         <section className="card">
           <div className="card__head"><h2>Lecciones</h2><button type="button" className="link-btn small" onClick={newLesson}>Nueva lección</button></div>
@@ -84,9 +90,9 @@ export function SubjectPage() {
           {mine.map((i) => (
             <li key={i.id} className="list__row">
               <Link to={`/tareas/${i.id}`} className="list__name">
-                {i.title}<span className="muted small"> · {i.kind === 'examen' ? 'Examen' : 'Tarea'}</span>
+                {i.title}<span className="muted small"> · {i.kind === 'examen' ? 'Examen' : i.teacher ? 'Del profesor' : 'Tarea'}</span>
               </Link>
-              <span className="muted small">{i.points_got !== null ? `${i.points_got}/${i.points_max}` : `${fmtDate(i.due_at)} · vale ${i.points_max}`}</span>
+              <span className="muted small">{i.points_got !== null ? `${i.points_got}/${i.points_max}` : i.points_max === 0 ? <span className="warn">sin valor</span> : `${i.teacher ? 'sin fecha' : fmtDate(i.due_at)} · vale ${i.points_max}`}</span>
             </li>
           ))}
         </ul>

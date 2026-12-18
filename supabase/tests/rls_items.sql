@@ -33,6 +33,12 @@ begin
     raise exception 'FALLO: aceptó un enlace que no es https';
   exception when check_violation then null;
   end;
+  begin
+    update public.items set kind = 'examen', teacher = true;
+    raise exception 'FALLO: un examen marcado como rubro del profesor';
+  exception when check_violation then null;
+  end;
+  update public.items set teacher = true;
   delete from public.subjects;
   assert (select count(*) from public.items) = 0, 'al borrar la materia se borran sus tareas';
 end $$;

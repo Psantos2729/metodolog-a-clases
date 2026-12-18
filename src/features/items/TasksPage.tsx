@@ -3,11 +3,11 @@ import { Link } from 'react-router-dom';
 import { useSubjects } from '@/features/subjects/useSubjects';
 import { fmtDate } from './dates';
 import { parseQuick } from './parse';
-import type { Item } from './types';
+import { isOpen, type Item } from './types';
 import { useItems } from './useItems';
 
 const FILTERS = {
-  Pendientes: (i: Item) => i.status !== 'entregada' && i.points_got === null,
+  Pendientes: isOpen,
   Exámenes: (i: Item) => i.kind === 'examen',
   Entregadas: (i: Item) => i.status === 'entregada' || i.points_got !== null,
 } as const;
@@ -54,7 +54,7 @@ export function TasksPage() {
           <p className="small" aria-live="polite">
             Se leerá como: <strong>{subject?.name ?? 'falta la materia'}</strong> · {q.kind === 'examen' ? 'Examen' : 'Tarea'}
             {' · '}{q.title || 'falta el título'} · {q.due ? fmtDate(q.due.toISOString()) : 'sin fecha'}
-            {q.points !== null && ` · ${q.points} pts`}
+            {q.points !== null ? ` · ${q.points} pts` : ' · sin valor (se lo pones después)'}
           </p>
         )}
       </form>
@@ -78,7 +78,7 @@ export function TasksPage() {
                 <span className="muted small"> · {color.get(i.subject_id)?.name}</span>
               </Link>
               <span className="muted small">
-                {i.points_got !== null ? `${i.points_got}/${i.points_max}` : fmtDate(i.due_at)}
+                {i.points_got !== null ? `${i.points_got}/${i.points_max}` : i.points_max === 0 ? 'sin valor' : fmtDate(i.due_at)}
               </span>
             </li>
           ))}
