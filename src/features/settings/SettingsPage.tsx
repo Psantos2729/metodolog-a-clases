@@ -4,6 +4,7 @@ import { useItems } from '@/features/items/useItems';
 import { buildIcs } from '@/features/moodle/ics';
 import { MoodleSection } from '@/features/moodle/MoodleSection';
 import { PeriodsSection } from '@/features/periods/PeriodsSection';
+import { ObsidianSection } from '@/features/obsidian/ObsidianSection';
 import { useSubjects } from '@/features/subjects/useSubjects';
 import { download, exportAll, parseBackup, restoreAll } from './backup';
 
@@ -50,6 +51,7 @@ export function SettingsPage() {
       <header className="page-head"><h1>Ajustes</h1></header>
       <PeriodsSection />
       <MoodleSection />
+      <ObsidianSection />
       <section className="card form">
         <h2>Calendario del teléfono</h2>
         <p className="muted small">

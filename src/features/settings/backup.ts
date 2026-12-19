@@ -48,7 +48,7 @@ export async function restoreAll(b: Backup) {
   }
 }
 
-export function download(name: string, text: string, type: string) {
+export function download(name: string, text: BlobPart, type: string) {
   const url = URL.createObjectURL(new Blob([text], { type }));
   Object.assign(document.createElement('a'), { href: url, download: name }).click();
   URL.revokeObjectURL(url);
