@@ -13,7 +13,8 @@ export interface Item {
   status: ItemStatus;
   doc_url: string | null;
   notes: string;
-  teacher: boolean; // rubro que pone el profesor: sin fecha ni entrega
+  teacher: boolean;
+  period: number | null; // informe fijado a mano; si no, sale de due_at // rubro que pone el profesor: sin fecha ni entrega
 }
 
 /** Lo que aún hay que hacer: ni entregado, ni calificado, ni rubro del profesor. */

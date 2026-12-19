@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { supabase } from '@/lib/supabase';
 import type { Item } from './types';
 
-const COLUMNS = 'id, subject_id, kind, title, due_at, plan_at, points_max, points_got, status, doc_url, notes, teacher';
+const COLUMNS = 'id, subject_id, kind, title, due_at, plan_at, points_max, points_got, status, doc_url, notes, teacher, period';
 
 // numeric llega como texto desde PostgREST.
 const fromRow = (r: Item): Item => ({

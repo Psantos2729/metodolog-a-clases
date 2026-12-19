@@ -4,6 +4,8 @@ import { grade } from '@/features/grades/grade';
 import { daysUntil, fmtDate } from '@/features/items/dates';
 import { isOpen, type Item } from '@/features/items/types';
 import { useItems } from '@/features/items/useItems';
+import { usePeriods } from '@/features/periods/api';
+import { currentPeriod, itemPeriod } from '@/features/periods/periods';
 import { JournalCard } from '@/features/journal/JournalCard';
 import { ExamsCard } from '@/features/exam/ExamsCard';
 import { useSubjects } from '@/features/subjects/useSubjects';
@@ -13,6 +15,9 @@ const when = (d: number) => (d < 0 ? 'vencida' : d === 0 ? 'hoy' : d === 1 ? 'ma
 export function HomePage() {
   const { subjects, error: e1 } = useSubjects();
   const { items, error: e2 } = useItems();
+  const { periods } = usePeriods();
+  const cur = periods?.some((p) => p.start && p.end) ? currentPeriod(periods) : null;
+  const inCur = (i: Item) => cur === null || itemPeriod(i, periods!) === cur;
   const cards = useCardCounts();
   const today = new Date().toLocaleDateString('es-GT', { weekday: 'long', day: 'numeric', month: 'long' });
   const byId = new Map(subjects?.map((s) => [s.id, s]) ?? []);
@@ -55,10 +60,10 @@ export function HomePage() {
       </section>
       <JournalCard />
       <section className="card">
-        <div className="card__head"><h2>Notas y metas</h2><Link to="/materias" className="muted small">Cambiar metas</Link></div>
+        <div className="card__head"><h2>Notas y metas{cur && ` · Informe ${cur}`}</h2><Link to="/materias" className="muted small">Cambiar metas</Link></div>
         <ul className="goals">
           {subjects?.filter((s) => s.kind !== 'registro').map((s) => {
-            const g = grade((items ?? []).filter((i) => i.subject_id === s.id), s.goal);
+            const g = grade((items ?? []).filter((i) => i.subject_id === s.id && inCur(i)), s.goal);
             const risk = g.needed !== null && g.needed > 100;
             return (
               <li key={s.id}>
